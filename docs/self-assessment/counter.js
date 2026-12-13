@@ -17,7 +17,7 @@
 // Visits from localhost are not counted, so local previews do not inflate the figures.
 
 window.COUNTER = {
-  GOATCOUNTER_CODE: "",        // e.g. "cbbl"
+  GOATCOUNTER_CODE: "cbbl",        // e.g. "cbbl"
   SHOW_PUBLIC_COUNT: false     // show "N students have completed it" on the page
 };
 
