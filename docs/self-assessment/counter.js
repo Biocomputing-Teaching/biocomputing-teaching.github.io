@@ -4,8 +4,9 @@
 // Setup:
 //   1. Create a free account at https://www.goatcounter.com/signup and choose a code, e.g. "cbbl".
 //   2. Write that code below. While it is empty, nothing is sent anywhere.
-//   3. (Optional) To show the public count on the page, set SHOW_PUBLIC_COUNT to true and, in GoatCounter,
-//      enable Settings → "Allow adding visitor counts on your website".
+//   3. To show the usage banner (visits / started / completed) on the page, keep SHOW_BANNER true and, in
+//      GoatCounter, enable Settings → "Allow adding visitor counts on your website". Without that setting
+//      the counts cannot be read and the banner stays hidden.
 //
 // What is counted (each event at most once per page load; answers and keywords are NEVER sent):
 //   - page views of /self-assessment/
@@ -17,8 +18,8 @@
 // Visits from localhost are not counted, so local previews do not inflate the figures.
 
 window.COUNTER = {
-  GOATCOUNTER_CODE: "cbbl",        // e.g. "cbbl"
-  SHOW_PUBLIC_COUNT: false     // show "N students have completed it" on the page
+  GOATCOUNTER_CODE: "cbbl",   // your GoatCounter code; empty = counter disabled
+  SHOW_BANNER: true           // show the usage banner (visits / started / completed) on the page
 };
 
 (function () {
@@ -51,18 +52,33 @@ window.COUNTER = {
   };
   document.head.appendChild(s);
 
-  if (window.COUNTER.SHOW_PUBLIC_COUNT) {
-    document.addEventListener("DOMContentLoaded", () => {
-      const el = document.getElementById("usage-count");
-      if (!el) return;
-      fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent("self-assessment/check")}.json`)
-        .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then(d => {
-          if (!d || !d.count) return;
-          el.textContent = `${d.count} students have completed this self-assessment so far.`;
-          el.hidden = false;
-        })
-        .catch(() => { /* no public count available: show nothing */ });
-    });
+  if (!window.COUNTER.SHOW_BANNER) return;
+
+  // Usage banner: reads the public counts. A path with no hits yet returns 404 (= 0); if the
+  // "visitor counter" setting is off, every request fails with 403 and the banner stays hidden.
+  const STATS = [
+    { path: "/self-assessment/", label: "visits" },
+    { path: "self-assessment/start", label: "started" },
+    { path: "self-assessment/check", label: "completed" }
+  ];
+  function getCount(path) {
+    return fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent(path)}.json`)
+      .then(r => {
+        if (r.status === 404) return "0";
+        if (!r.ok) throw new Error(r.status);
+        return r.json().then(d => String(d.count || "0"));
+      });
   }
+  document.addEventListener("DOMContentLoaded", () => {
+    const el = document.getElementById("usage-banner");
+    if (!el) return;
+    Promise.allSettled(STATS.map(s => getCount(s.path))).then(res => {
+      if (!res.some(r => r.status === "fulfilled")) return;
+      el.innerHTML = `<span class="usage-title">Usage so far</span>` + STATS.map((s, i) => {
+        const v = res[i].status === "fulfilled" ? res[i].value : "–";
+        return `<span class="usage-stat"><b>${v.replace(/[^0-9,.\u2009 –-]/g, "")}</b> ${s.label}</span>`;
+      }).join("");
+      el.hidden = false;
+    });
+  });
 })();

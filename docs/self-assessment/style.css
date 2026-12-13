@@ -63,7 +63,13 @@ h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.4rem 0 0.8rem; }
 .purpose-title { font-size: 1.1rem; margin: 0.5rem 0 0.2rem; }
 .purpose p { margin: 0.5rem 0; }
 .notice { background: var(--accent-soft); border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.95rem; }
-.usage-count { font-size: 0.9rem; color: var(--muted); margin: 0.4rem 0 0; }
+.usage-banner {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.4rem; align-items: baseline;
+  background: var(--accent); color: var(--surface); font-size: 0.9rem; padding: 0.45rem 1rem;
+}
+.usage-banner[hidden] { display: none; }
+.usage-banner .usage-title { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; opacity: 0.85; }
+.usage-banner b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .parts-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
 .parts-nav a {
   text-decoration: none; border: 1px solid var(--line); border-radius: 999px;

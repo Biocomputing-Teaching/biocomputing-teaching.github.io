@@ -32,14 +32,12 @@ Answers and keywords stay in the student's browser; they are never sent to any s
 and four events, each at most once per visit: `start` (first answer), `check` (answers checked),
 `keywords` (first keyword selected) and `summary` (summary copied or downloaded).
 
-To turn it on:
+It is configured with the GoatCounter code `cbbl` (`GOATCOUNTER_CODE` at the top of `counter.js`).
+The full statistics are on the dashboard, <https://cbbl.goatcounter.com>. Visits from `localhost` are not counted.
 
-1. Create a free account at <https://www.goatcounter.com/signup> and choose a code (e.g. `cbbl`).
-2. Write that code in `GOATCOUNTER_CODE` at the top of `counter.js`, and push.
-3. See the figures at `https://<code>.goatcounter.com`. Visits from `localhost` are not counted.
-
-Optionally, set `SHOW_PUBLIC_COUNT: true` to show “N students have completed this self-assessment” on the page.
-This also requires enabling *Settings → Allow adding visitor counts on your website* in GoatCounter.
+A **usage banner** at the top of the page shows the number of visits, questionnaires started and questionnaires
+completed. It reads GoatCounter's public counts, so it only appears once *Settings → Allow adding visitor counts on
+your website* is enabled in GoatCounter; until then it stays hidden. To remove it, set `SHOW_BANNER: false`.
 While `GOATCOUNTER_CODE` is empty, nothing is sent anywhere.
 
 ## Previewing the website locally before `git push`
