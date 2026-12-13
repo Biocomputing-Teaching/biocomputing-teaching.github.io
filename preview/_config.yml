@@ -1,0 +1,11 @@
+# Configuration used ONLY for local previews (GitHub Pages does not read it).
+# GitHub Pages publishes docs/ without a _config.yml, i.e. with its defaults:
+# the "primer" theme and the plugins below. This file reproduces them.
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-default-layout
+  - jekyll-relative-links
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-seo-tag

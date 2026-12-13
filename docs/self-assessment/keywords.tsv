@@ -1,0 +1,92 @@
+keyword	area	kind	sinonims
+molecular dynamics	simulation	method	dinamica molecular|simulacio molecular|simulacio|MD|trajectories|conformacio|plegament|multiestat|membrana|membranes|peptids|dinamica d'enzims
+coarse-grained models	simulation	method	gra gruixut|coarse grained
+free energy calculations	simulation	method	energies lliures|energia lliure|convergencia|calculs d'energia lliure
+free energy perturbation	simulation	method	FEP|perturbacio d'energia lliure
+MM-PBSA	simulation	method	MM-PBSA|MM-GBSA
+enhanced sampling	simulation	method	metadinamica|SMD|no equilibri|RRA|restraint release|mostreig millorat|dinamica dirigida
+empirical valence bond	simulation	method	EVB|empirical valence bond|enllac de valencia empiric
+QM/MM	simulation	method	QM/MM|QM|quimica quantica|mecanica quantica
+PDLD	simulation	method	PDLD|PDLD/S-LRA|electrostatica|dipols de Langevin
+nuclear quantum effects	simulation	method	integrals de cami|centroide|efectes quantics|QCP
+Monte Carlo	simulation	method	Monte Carlo|MC
+force fields	simulation	method	camps de forces|camps de forces declaratius|parametritzacio
+boundary conditions	simulation	method	condicions de contorn
+Markov state models	simulation	method	models de Markov|particio cinetica|MSM
+trajectory clustering	simulation	method	clustering|dinamica essencial|agrupament de trajectories
+solvation and hydrophobicity	simulation	topic	hidrofobicitat|entropia|solvatacio|escales d'hidrofobicitat
+multiscale modelling	simulation	method	multiescala|hidrodinamica|EDP|automats hibrids|modelatge multiescala
+mesoscale soft matter	simulation	topic	mesoescala|amfifilics|microemulsions|col.loides|lattice Boltzmann|copolimers|forces de Casimir|glicocalix
+reaction mechanism	enzymes	topic	catalisi|reactivitat|activitat catalitica|centre actiu|NAC|mecanisme de reaccio
+enzyme design	enzymes	topic	disseny enzimatic|biocatalisi|estereoselectivitat
+directed evolution	enzymes	method	evolucio dirigida
+enzyme stability	enzymes	topic	estabilitat d'enzims|estabilitat|excipients|disacarids|trehalosa
+epistasis	enzymes	topic	epistasi|cicle de doble mutant|fidelitat
+ancestral sequence reconstruction	enzymes	method	reconstruccio ancestral|filogenia|evolucio molecular
+model enzymes	enzymes	system	enzims model|DHFR|LmrR|PETasa|GPX6|epoxid hidrolasa|limone epoxid hidrolasa|carboxipeptidasa|polimerasa|proteasa|proteases|gluten|MPro|families d'enzims|familes d'enzims|selenoproteines|ribonucleasa|GTPasa|serina proteasa|formiat deshidrogenasa
+protein structure	structure	topic	estructura de proteines|estructura|dominis Ig|ponts d'hidrogen|estructura de proteines web
+structure prediction	structure	method	AlphaFold2|prediccio d'estructura|modelatge per homologia
+structural descriptors	structure	method	descriptors estructurals|descriptors fisics|weighted contact number|WCN
+protein-protein interactions	structure	topic	interaccio proteina-proteina|especificitat|reconeixement combinatori|hot spots
+variants and mutations	structure	topic	variants|mutacions|resistencia
+post-translational modifications	structure	topic	PTM|fosforilacio|agregacio|tau|Abeta|acetilacio
+molecular docking	structure	method	docking|acoblament molecular
+drug discovery	structure	topic	descobriment de farmacs|inhibidors|inhibidors covalents|cardiotoxicitat
+ADME and PBPK modelling	structure	method	ADME|PBPK|farmacologia de sistemes
+QSAR and QSPR	structure	method	QSPR|QSAR|relacions estructura-activitat
+receptors and targets	structure	system	dianes i receptors|ERalpha|HRAS|NRAS|Ras|quinases|canals ionics|receptors|CFTR|Reelina|CD300
+sequence conservation	structure	method	conservacio de sequencia|alineament|xarxes de similitud de sequencia|SSN|estructura-funcio
+nucleic acids	structure	system	DNA|acids nucleics|genomica|RNA
+single-cell transcriptomics	omics	data	single-cell|transcriptomica|scRNA-seq|regulons|cel.lula unica
+pseudotime analysis	omics	method	pseudotemps|pseudotime|inferencia de trajectories
+cell state annotation	omics	method	anotacio d'estats|heterogeneitat|diversitat|tipus cel.lular
+multi-omics integration	omics	method	multiomica|omiques|integracio|integracio de dades|multimodal
+differential expression	omics	method	expressio diferencial|analisi diferencial
+epigenomics	omics	data	metilacio|epigenomica|ATAC-seq
+metabolic modelling	omics	method	metabolisme|modelitzacio metabolica|models metabolics
+perturbation screens	omics	data	CRISPRi|Perturb-seq|prediccio de perturbacio|veritat de terreny|cribratge de perturbacions
+tumour microenvironment	omics	topic	microambient tumoral|microambient immunitari
+gene regulatory networks	networks	topic	xarxes reguladores|inferencia de xarxes|GRETA|robustesa|retards|GRN
+Boolean models	networks	method	models booleans|xarxes booleanes
+signalling networks	networks	topic	xarxes de senyalitzacio|comunicacio cel.lular|lligand-receptor
+ODE models	networks	method	modelatge mecanicista|modelatge|cinetica|SBML|equacions diferencials
+stochastic simulation	networks	method	estocastica|Gillespie
+parameter estimation	networks	method	estimacio de parametres|calibratge|filtre de Kalman|ajust de parametres
+identifiability analysis	networks	method	identificabilitat|analisi d'identificabilitat
+optimal experimental design	networks	method	disseny optim d'experiments|OED
+bifurcation analysis	networks	method	bifurcacions|diagrames de fase
+control and observability	networks	topic	observabilitat|teoria de control|nodes controladors
+higher-order networks	networks	topic	hipergrafs|ordre superior
+systems biology	networks	topic	biologia de sistemes|desenvolupament|sistemes dinamics|dynamical systems
+machine learning	networks	method	aprenentatge automatic|aprenentatge profund|random forest|estadistica|prediccio|embeddings|benchmark|boscos aleatoris
+physics-informed neural networks	networks	method	PINN|xarxes neuronals informades per la fisica|Neural ODE|surrogates
+graph neural networks	networks	method	GNN|xarxes de grafs
+generative models	networks	method	GAN|MutaGAN|models generatius
+AI agents	networks	method	agents|agents d'IA
+T cell immunology	immunology	topic	limfocits T|immunologia|exhauriment|immunoterapia|PD-1|NKT|iNKT
+TCR-pMHC recognition	immunology	topic	TCR|HLA|TCR alfa dual|peptid|reconeixement TCR
+infection and disease	immunology	topic	HIV|VIH|TAR|SARS-CoV-2|celiaquia|diabetis|glioblastoma|mieloma multiple|MPOC|ROS|dolor|DRG|miRNA|microglia|morfina|trastorns del llenguatge|angiogenesi|hipoxia|aneurisma|resposta clinica
+aquatic ecology	ecology	topic	ecologia aquatica|ecologia|basses|biodiversitat|ecologia molecular
+environmental DNA	ecology	data	eDNA|DNA ambiental
+ecotoxicology	ecology	topic	ecotoxicologia|toxicologia|toxicogenomica|mescles
+natural products	ecology	topic	producte natural|activitat biologica
+insect models	ecology	system	Blattella germanica|paneroles
+scientific software	tools	topic	programari cientific|programari|infraestructura|eines web
+workflows and protocols	tools	method	Snakemake|protocol|protocols|metodologia|revisio sistematica|fluxos de treball
+Python	tools	software	Python
+OpenMM	tools	software	OpenMM
+Cytoscape	tools	software	Cytoscape
+Unity and OpenXR	tools	software	Unity|OpenXR
+high-performance computing	tools	method	computacio distribuida|HPC|MPI|OpenMP|paral.lelitzacio|escalabilitat|grid
+FAIR data	tools	topic	dades FAIR|FAIR|bases de dades|ontologies|bioinformatica
+data analysis	tools	method	analisi de dades
+molecular visualisation	tools	method	visualitzacio|visualitzacio molecular|realitat virtual|VR
+teaching and outreach	tools	topic	docencia|docencia i divulgacio|formacio|materials formatius|audiovisual|catala|experimental
+variational transition state theory	simulation	method	VTST|TST|teoria de l'estat de transicio|teoria variacional de l'estat de transicio|estat de transicio variacional
+quantum tunnelling	simulation	method	efecte tunel|tunneling|SCT|small-curvature tunneling|efectes tunel
+reaction rate constants	simulation	method	constants de velocitat|cinetica quimica|equacio mestra|master equation|RRKM|coeficients de velocitat
+atmospheric chemistry	ecology	topic	quimica atmosferica|troposfera|radical hidroxil|COV|compostos organics volatils|aerosols|oxidacio atmosferica
+interactive molecular dynamics	tools	method	dinamica molecular interactiva|IMD|dinamica dirigida interactiva|haptica|realitat mixta
+knowledge graphs	tools	method	grafs de coneixement|KG|RDF|SPARQL|web semantica|embeddings de grafs|triplets
+gene-disease associations	omics	data	associacions gen-malaltia|DISGENET|variant-malaltia|malaltia-malaltia|genomica de malalties|biobancs
+text mining and language models	tools	method	mineria de textos|NLP|processament del llenguatge|LLM|models de llenguatge|extraccio d'informacio

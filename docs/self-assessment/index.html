@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-assessment for prospective CBBL students</title>
+  <meta name="description" content="Self-assessment questionnaire for students who would like to join the Computational Biochemistry and Biophysics Lab (CBBL) at UVic-UCC.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Biocomputing-Teaching</a> › Self-assessment</p>
+      <h1>Thinking of joining the CBBL? Start with a self-assessment</h1>
+      <p class="lead">
+        This questionnaire is for students considering a bachelor's or master's thesis, or a PhD, at the
+        <a href="https://mon.uvic.cat/cbbl">Computational Biochemistry and Biophysics Lab (CBBL)</a> at UVic-UCC.
+        It has two short parts: <b><span id="n-questions">31</span> questions</b> on basic tools (programming, the shell,
+        databases, git and GitHub, development tools, AI assistants and quantitative foundations), and a selection of the
+        <b>research lines</b> you feel closest to.
+      </p>
+      <div class="purpose">
+        <h2 class="purpose-title">What this is for (and what it is not)</h2>
+        <p>
+          <b>This is not an exam, and you do not need a high score.</b> The questions are basic on purpose, but they are chosen
+          to show clearly which topics you already have a working knowledge of and which ones you do not yet. Your profile by
+          block, together with the areas you are interested in, gives CBBL staff an idea of the <b>kind of project you can and
+          want to do</b>, the training you would need at the start, and your chances of success.
+        </p>
+        <p>
+          For the result to be useful, <b>answer on your own</b>, without looking anything up or using an AI assistant, and
+          <b>choose «I don't know» whenever you don't know</b>. An honest «I don't know» tells us much more than a lucky guess,
+          and an inflated profile would only lead to a project that does not suit you.
+        </p>
+      </div>
+      <p class="notice">
+        🔒 Your answers never leave your browser, and you decide whether to share the final summary.
+        We only keep an anonymous count of how many times the questionnaire is opened and completed,
+        with no cookies and no personal data.
+      </p>
+      <p id="usage-count" class="usage-count" hidden></p>
+      <nav class="parts-nav">
+        <a href="#part1">1 · Basic tools</a>
+        <a href="#part2">2 · Research affinity</a>
+        <a href="#summary">3 · Your summary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="part1">
+      <h2><span class="num">1</span> Basic tools</h2>
+      <p>
+        The examples use Python, SQL and the Unix shell. If you work in another language (R, Julia…), answer with its
+        equivalent in mind. Allow about 25 minutes, and remember: no looking things up.
+      </p>
+      <div class="progress" aria-live="polite"><div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div><span id="progress-text"></span></div>
+      <ol id="questions" class="questions"></ol>
+      <div class="actions">
+        <button id="check" class="primary">Check my answers</button>
+        <button id="reset" class="secondary">Clear answers</button>
+      </div>
+      <div id="result" class="result" hidden></div>
+    </section>
+
+    <section id="part2">
+      <h2><span class="num">2</span> Which research areas appeal to you?</h2>
+      <p>
+        These are the keywords of the research lines of the CBBL and its collaborators.
+        Click a keyword to tell us how it relates to you:
+        <span class="chip sample state-1">interested</span> (1 click) or
+        <span class="chip sample state-2">experienced</span> (2 clicks). A third click clears it.
+        Hover over a keyword to see related terms.
+      </p>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search a keyword or related term (e.g. docking, AlphaFold, scRNA-seq)…" aria-label="Search keywords">
+        <button id="clear-kw" class="secondary">Deselect all</button>
+      </div>
+      <div id="areas" class="areas"><p class="loading">Loading keywords…</p></div>
+    </section>
+
+    <section id="summary">
+      <h2><span class="num">3</span> Your summary</h2>
+      <p>
+        Copy or download this summary and attach it when you contact the lab. We do not use it to rank students by score:
+        it tells us where you are starting from, what interests you and which project could suit you best.
+      </p>
+      <div id="profile" class="profile"></div>
+      <textarea id="summary-text" readonly rows="14" aria-label="Summary as text"></textarea>
+      <div class="actions">
+        <button id="copy" class="primary">Copy summary</button>
+        <button id="download" class="secondary">Download (.txt)</button>
+        <span id="copied" class="copied" hidden>Copied ✓</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>
+      To learn or revise:
+      <a href="https://swcarpentry.github.io/shell-novice/">The Unix Shell</a> ·
+      <a href="https://swcarpentry.github.io/git-novice/">Version control with Git</a> ·
+      <a href="https://swcarpentry.github.io/python-novice-inflammation/">Programming with Python</a> ·
+      <a href="https://carpentries-incubator.github.io/hpc-intro/">Introduction to HPC</a>
+    </p>
+    <p>The questions live in <code>questions.js</code> and the keywords in <code>keywords.tsv</code>. If you spot a mistake, please let us know.</p>
+  </footer>
+
+  <script src="counter.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

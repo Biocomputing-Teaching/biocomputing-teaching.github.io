@@ -18,7 +18,7 @@ fi
 
 md_intro=$(cat <<'MARKER'
 <!-- GH_PAGES_LIST_START -->
-## Public GitHub Pages repositories for the Biocomputing-Teaching organization
+### Public GitHub Pages repositories for the Biocomputing-Teaching organization
 
 This list was generated automatically with `check-ghpages.sh` and includes only public repositories that have GitHub Pages enabled. Descriptions are shown in English, and repositories with content in Catalan are marked accordingly.
 
