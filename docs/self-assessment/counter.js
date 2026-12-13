@@ -57,7 +57,7 @@ window.COUNTER = {
   // Usage banner: reads the public counts. A path with no hits yet returns 404 (= 0); if the
   // "visitor counter" setting is off, every request fails with 403 and the banner stays hidden.
   const STATS = [
-    { path: "/self-assessment/", label: "visits" },
+    { path: "/self-assessment", label: "visits" },
     { path: "self-assessment/start", label: "started" },
     { path: "self-assessment/check", label: "completed" }
   ];
