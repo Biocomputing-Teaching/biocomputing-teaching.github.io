@@ -14,11 +14,35 @@ Jekyll and its default settings (the `primer` theme). The files at the root of t
 | `docs/self-assessment/` | Self-assessment questionnaire for prospective CBBL students (plain HTML/JS, no build step) |
 | `check-ghpages.sh` | Regenerates the list of the organisation's GitHub Pages sites in `docs/index.md` |
 | `preview.sh`, `preview/` | Local preview of the website (see below) |
+| `tools/` | `build-questions.js` publishes the question bank; `validate-questions.js` checks it (need Node.js) |
+| `question-bank` | Link to the private source of the questions, with the answers (git-ignored, not published) |
 
 ## Editing the self-assessment
 
-- **Questions:** `docs/self-assessment/questions.js`. The header of the file describes each field.
-  Options are shuffled on every load, so explanations must never refer to an option by its position.
+- **Questions:** a bank of about 600 questions, one file per block, in `question-bank/` (`python.js`, `sql.js`,
+  `shell.js`, `hpc.js`, `git.js`, `tools.js`, `quant.js`). Each browser draws its own set of 36 the first time
+  the page is opened and keeps it (reloading shows the same questions; another browser or a private window gets
+  a different set). How many questions are drawn from each block is set in `DRAW`, in
+  `docs/self-assessment/questions.js`: each block opens with `easy` warm-up questions (marked
+  `level: "easy"`, about 100 in the bank) followed by `other` questions. The header of that file describes each field. The summary that students send
+  lists the ids of the questions they answered (e.g. `py-012`).
+  Write the correct option first (`answer: 0`); options are shuffled on every load, so explanations must never
+  refer to an option by its position.
+- **The question bank is private.** `question-bank/` contains the answers, so it is git-ignored and never pushed
+  to this public repository. It lives in the private repository
+  [Learning-Python-for-Biocomputing](https://github.com/Biocomputing-Teaching/Learning-Python-for-Biocomputing)
+  (folder `question-bank/`, with its own README), and here `question-bank` is a symbolic link to it. To set it up
+  on a new computer, clone both repositories side by side and run
+  `ln -s ../Learning-Python-for-Biocomputing/question-bank question-bank`. After editing questions, commit and
+  push both repositories. What is published is `docs/self-assessment/bank.js`, generated from it with
+  answers stored as hashes and explanations masked. After editing the bank, rebuild it (it validates first):
+
+  ```bash
+  node tools/build-questions.js      # then commit docs/self-assessment/bank.js
+  ```
+
+  `./preview.sh` rebuilds it automatically. This only deters a quick look at the page source: since the answers
+  are checked in the browser, someone determined enough can still work them out.
 - **Research keywords:** `docs/self-assessment/keywords.tsv` (tab-separated: `keyword`, `area`, `kind`, `sinonims`;
   synonyms separated by `|`). New rows appear on the page automatically. The display names of the areas are
   in `AREAS`, at the top of `docs/self-assessment/app.js`.

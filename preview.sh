@@ -7,6 +7,15 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$(pwd)"
 
+# Rebuild the published question bank from the private source, if it is here and Node.js is installed
+if [[ -d "$ROOT/question-bank" ]]; then
+  if command -v node >/dev/null 2>&1; then
+    node "$ROOT/tools/build-questions.js" || exit 1
+  else
+    echo "Warning: Node.js not found; docs/self-assessment/bank.js was not rebuilt." >&2
+  fi
+fi
+
 if [[ "${1:-}" == "--quick" ]]; then
   echo "Static server at http://localhost:8000/self-assessment/  (Ctrl+C to stop)"
   echo "Note: Markdown pages are not rendered in this mode."

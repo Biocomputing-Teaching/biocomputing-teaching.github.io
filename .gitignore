@@ -4,3 +4,5 @@ _site
 .jekyll-metadata
 vendor
 Gemfile.lock
+# Private source of the self-assessment questions (with the answers); published only as docs/self-assessment/bank.js
+/question-bank

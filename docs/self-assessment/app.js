@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "cbbl-self-assessment-v1";
+  const STORAGE_KEY = "cbbl-self-assessment-v2"; // v2: answers keyed by question id
   const IDK = -1; // value of "I don't know"
 
   // Display names for the `area` column of keywords.tsv
@@ -19,17 +19,44 @@
   const KINDS = { method: "method", topic: "topic", system: "system", data: "data", software: "software" };
   const LEVELS = { 1: "Interested", 2: "Experienced" };
 
-  const Q = window.QUESTIONS || [];
+  const BANK = window.QUESTION_BANK || [];
+  const SALT = window.BANK_SALT || "";
+  const DRAW = window.DRAW || {};
   let KW = [];
   let state = loadState();
+  const Q = pickQuestions();
 
   // ------------------------------------------------------------ helpers
   function loadState() {
     try {
       const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (s && typeof s === "object") return { answers: s.answers || {}, kw: s.kw || {}, checked: !!s.checked };
+      if (s && typeof s === "object") return { ids: Array.isArray(s.ids) ? s.ids : [], answers: s.answers || {}, kw: s.kw || {}, checked: !!s.checked };
     } catch (_) { /* corrupt state: start again */ }
-    return { answers: {}, kw: {}, checked: false };
+    return { ids: [], answers: {}, kw: {}, checked: false };
+  }
+
+  // Each browser gets its own random set of questions, drawn once from the bank (DRAW questions per
+  // block, see questions.js) and then kept in localStorage, so reloading the page does not change it.
+  function pickQuestions() {
+    const byId = new Map(BANK.map(q => [q.id, q]));
+    // DRAW[block] is { easy, other }: warm-up questions (level "easy") first, then the rest
+    const plan = Object.entries(DRAW).map(([block, d]) => {
+      const pool = BANK.filter(q => q.block === block);
+      const n = typeof d === "number" ? { easy: 0, other: d } : d;
+      return [
+        { pool: pool.filter(q => q.level === "easy"), n: n.easy || 0 },
+        { pool: pool.filter(q => q.level !== "easy"), n: n.other || 0 }
+      ];
+    }).flat();
+    const wanted = plan.reduce((s, p) => s + Math.min(p.n, p.pool.length), 0);
+    if (state.ids.length === wanted && state.ids.every(id => byId.has(id))) return state.ids.map(id => byId.get(id));
+    const picked = [];
+    for (const { pool, n } of plan) picked.push(...shuffled(pool.length).slice(0, n).map(k => pool[k]));
+    state.ids = picked.map(q => q.id);
+    state.answers = {};
+    state.checked = false;
+    save();
+    return picked;
   }
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) { /* private browsing */ }
@@ -37,9 +64,40 @@
   function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
+  // normalise, hash and mask must stay identical to the ones in tools/build-questions.js
   function normalise(s) {
-    return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       .replace(/;+\s*$/, "").replace(/\s+/g, " ").trim();
+  }
+  function hash(str) { // cyrb53
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 2654435761);
+      h2 = Math.imul(h2 ^ c, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  function mask(bytes, key) {
+    const out = new Uint8Array(bytes.length);
+    let state = key;
+    for (let i = 0; i < bytes.length; i += 8) {
+      state = hash(state + i);
+      for (let j = 0; j < 8 && i + j < bytes.length; j++) out[i + j] = bytes[i + j] ^ state.charCodeAt(j % state.length);
+    }
+    return out;
+  }
+  // Answers are stored as salted hashes, and the explanation as masked text (see tools/build-questions.js)
+  const matches = (q, text) => q.key.includes(hash(SALT + q.id + "|" + normalise(text)));
+  const correctIndex = q => q.options.findIndex(o => matches(q, o));
+  function secret(q) {
+    if (!q._secret) {
+      const bytes = Uint8Array.from(atob(q.fb), c => c.charCodeAt(0));
+      q._secret = JSON.parse(new TextDecoder().decode(mask(bytes, SALT + q.id)));
+    }
+    return q._secret;
   }
   function shuffled(n) {
     const a = [...Array(n).keys()];
@@ -63,15 +121,15 @@
       let html = `<div class="question-head"><p class="prompt">${q.prompt}</p><span class="block">${esc(q.block)}</span></div>`;
       if (q.code) html += `<pre><code>${esc(q.code)}</code></pre>`;
       if (q.type === "blank") {
-        const v = state.answers[i] != null ? state.answers[i] : "";
-        html += `<div class="blank"><input type="text" data-q="${i}" value="${esc(v)}" placeholder="${esc(q.hint || "Your answer")}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer to question ${i + 1}"></div>`;
+        const v = state.answers[q.id] != null ? state.answers[q.id] : "";
+        html += `<div class="blank"><input type="text" data-q="${esc(q.id)}" value="${esc(v)}" placeholder="${esc(q.hint || "Your answer")}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer to question ${i + 1}"></div>`;
       } else {
         html += `<div class="options" role="radiogroup">`;
         shuffled(q.options.length).concat([IDK]).forEach(k => {
           const txt = k === IDK ? "I don't know" : q.options[k];
           const cl = ["option", q.codeOptions && k !== IDK ? "is-code" : "", k === IDK ? "idk" : ""].join(" ");
-          const sel = state.answers[i] === k ? "checked" : "";
-          html += `<label class="${cl}" data-k="${k}"><input type="radio" name="q${i}" value="${k}" ${sel}><span class="txt">${esc(txt)}</span></label>`;
+          const sel = state.answers[q.id] === k ? "checked" : "";
+          html += `<label class="${cl}" data-k="${k}"><input type="radio" name="q${i}" data-q="${esc(q.id)}" value="${k}" ${sel}><span class="txt">${esc(txt)}</span></label>`;
         });
         html += `</div>`;
       }
@@ -82,11 +140,11 @@
 
     ol.addEventListener("change", e => {
       const t = e.target;
-      if (t.type === "radio") { state.answers[t.name.slice(1)] = Number(t.value); onAnswer(); }
+      if (t.type === "radio") { state.answers[t.dataset.q] = Number(t.value); onAnswer(); }
     });
     ol.addEventListener("input", e => {
       const t = e.target;
-      if (t.dataset.q != null) { state.answers[t.dataset.q] = t.value; onAnswer(); }
+      if (t.type === "text" && t.dataset.q != null) { state.answers[t.dataset.q] = t.value; onAnswer(); }
     });
   }
 
@@ -102,7 +160,7 @@
 
   function updateProgress() {
     const n = Q.filter((q, i) => {
-      const r = state.answers[i];
+      const r = state.answers[q.id];
       return q.type === "blank" ? r != null && String(r).trim() !== "" : r != null;
     }).length;
     $("progress-bar").style.width = (100 * n / Q.length) + "%";
@@ -112,10 +170,9 @@
   function isRight(q, r) {
     if (q.type === "blank") {
       if (r == null) return false;
-      const v = normalise(r);
-      return v !== "" && q.accepted.some(a => normalise(a) === v);
+      return normalise(r) !== "" && matches(q, r);
     }
-    return r === q.answer;
+    return r != null && r !== IDK && q.options[r] != null && matches(q, q.options[r]);
   }
 
   function level(v) {
@@ -127,7 +184,7 @@
     const byBlock = {};
     let total = 0, idk = 0;
     Q.forEach((q, i) => {
-      const r = state.answers[i];
+      const r = state.answers[q.id];
       const b = byBlock[q.block] || (byBlock[q.block] = { right: 0, total: 0 });
       b.total++;
       if (isRight(q, r)) { b.right++; total++; }
@@ -139,19 +196,20 @@
   function showFeedback() {
     Q.forEach((q, i) => {
       const li = $("q" + i);
-      const r = state.answers[i];
+      const r = state.answers[q.id];
       const ok = isRight(q, r);
       li.classList.toggle("right", ok);
       li.classList.toggle("wrong", !ok);
+      const answer = q.type === "choice" ? correctIndex(q) : null;
       li.querySelectorAll(".option").forEach(l => {
         const k = Number(l.dataset.k);
-        l.classList.toggle("is-right", k === q.answer);
-        l.classList.toggle("is-wrong", k === r && k !== q.answer && k !== IDK);
+        l.classList.toggle("is-right", k === answer);
+        l.classList.toggle("is-wrong", k === r && k !== answer && k !== IDK);
       });
       const fb = li.querySelector(".feedback");
       let html = `<span class="verdict">${ok ? "✓ Correct." : isEmpty(q, r) ? "No answer." : "✗ Not quite."}</span> `;
-      if (!ok && q.type === "blank") html += `Expected answer: <span class="solution">${esc(q.accepted[0])}</span>. `;
-      html += q.explanation;
+      if (!ok && q.type === "blank") html += `Expected answer: <span class="solution">${esc(secret(q).s)}</span>. `;
+      html += secret(q).e;
       if (q.link) html += ` <a href="${esc(q.link.url)}" target="_blank" rel="noopener">${esc(q.link.text)} →</a>`;
       fb.innerHTML = html;
       fb.className = "feedback " + (ok ? "good" : "bad");
@@ -315,6 +373,7 @@
       const { total, idk, byBlock } = score();
       for (const [b, v] of Object.entries(byBlock)) t.push(`   - ${b}: ${v.right}/${v.total} (${level(v).label})`);
       t.push(`   Total: ${total}/${Q.length}  («I don't know» or unanswered: ${idk})`);
+      t.push(`   Questions: ${Q.map(q => q.id).join(" ")}`);
     } else {
       t.push("   (not checked)");
     }
@@ -333,6 +392,7 @@
   // ------------------------------------------------------------ start
   function init() {
     if ($("n-questions")) $("n-questions").textContent = Q.length;
+    if ($("n-bank")) $("n-bank").textContent = BANK.length;
     renderQuestions();
     updateProgress();
 
